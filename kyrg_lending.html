@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АЖАР — Касымалы Баялинов</title>
+  <style>
+    /* Бүткүл бет үчүн Arial шрифти жана базалык эрежелер */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #121212;
+      color: #121212;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 1. Башкы бөлүм (Hero) */
+    .hero-section {
+      background-color: #121212;
+      color: #ffffff;
+      padding: 44px 20px 54px;
+      border-bottom: 4px solid #eb681a;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      color: #eb681a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      color: #ffffff;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.5px;
+      margin: 0 0 18px;
+    }
+
+    .hero-desc {
+      color: #d6d6d6;
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 580px;
+      margin: 0 0 24px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #c8102e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: #a90c25;
+      transform: translateY(-1px);
+    }
+
+    /* 2. Китеп жөнүндө бөлүмү */
+    .about-section {
+      background-color: #ffffff;
+      color: #121212;
+      padding: 44px 20px 52px;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .about-heading {
+      color: #c8102e;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .about-text {
+      color: #2b2b2b;
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 740px;
+      margin: 0 0 26px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      background-color: #181818;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .metric-value {
+      color: #eb681a;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 4px;
+    }
+
+    .metric-label {
+      color: #d4d4d4;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* 3. Кыскача мазмуну бөлүмү */
+    .summary-section {
+      background-color: #c8102e;
+      color: #ffffff;
+      padding: 44px 20px 52px;
+    }
+
+    .section-title-white {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 20px;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-card {
+      background-color: #ffffff;
+      color: #121212;
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-stage {
+      color: #c8102e;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 5px;
+    }
+
+    .summary-desc {
+      color: #333333;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 4. Башкы каармандар бөлүмү */
+    .characters-section {
+      background-color: #121212;
+      color: #ffffff;
+      padding: 44px 20px 52px;
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .character-card {
+      background-color: #ffffff;
+      color: #121212;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .character-top-bar-red {
+      height: 4px;
+      background-color: #c8102e;
+      width: 100%;
+    }
+
+    .character-top-bar-orange {
+      height: 4px;
+      background-color: #eb681a;
+      width: 100%;
+    }
+
+    .character-body {
+      padding: 16px 18px 18px;
+    }
+
+    .character-name {
+      color: #121212;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .character-desc {
+      color: #444444;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 5. Квиз: 10 суроо бөлүмү */
+    .quiz-section {
+      background-color: #eb681a;
+      color: #ffffff;
+      padding: 44px 20px 54px;
+    }
+
+    .quiz-subtitle {
+      color: #fff5ee;
+      font-size: 13px;
+      margin: -10px 0 22px;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .question-card {
+      background-color: #ffffff;
+      color: #121212;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .question-label {
+      color: #c8102e;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+    }
+
+    .question-text {
+      color: #121212;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 13px;
+      color: #222222;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 38px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover {
+      border-color: #121212;
+      background-color: #fafafa;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: #c8102e;
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Туура жана ката жоопторду так көрсөтүү стилдери */
+    .option-item.is-correct {
+      background-color: #e6f7ed;
+      border-color: #1b7a3d;
+      color: #145c2d;
+      font-weight: 700;
+    }
+
+    .option-item.is-wrong {
+      background-color: #fdebed;
+      border-color: #c8102e;
+      color: #9e0b23;
+    }
+
+    .option-status-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .badge-correct {
+      background-color: #1b7a3d;
+      color: #ffffff;
+    }
+
+    .badge-wrong {
+      background-color: #c8102e;
+      color: #ffffff;
+    }
+
+    .question-answer-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      background-color: #e6f7ed;
+      border-left: 3px solid #1b7a3d;
+      color: #145c2d;
+    }
+
+    .question-answer-note.was-wrong {
+      background-color: #fff6f7;
+      border-left-color: #c8102e;
+      color: #121212;
+    }
+
+    .quiz-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .check-btn {
+      background-color: #121212;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.2s ease;
+    }
+
+    .check-btn:hover {
+      background-color: #292929;
+    }
+
+    .reset-btn {
+      background-color: #ffffff;
+      color: #121212;
+      border: 1px solid #121212;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: #f3f3f3;
+    }
+
+    .result-banner {
+      margin-top: 16px;
+      background-color: #c8102e;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .result-score {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .result-text {
+      font-size: 13px;
+      color: #ffe8ec;
+      margin: 0;
+    }
+
+    /* 6. Төмөнкү колонтитул (Footer) */
+    .site-footer {
+      background-color: #121212;
+      color: #9e9e9e;
+      text-align: center;
+      padding: 24px 20px 30px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-brand {
+      color: #cccccc;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .footer-sub {
+      color: #8c8c8c;
+      margin: 0;
+    }
+
+    /* Телефондор жана планшеттер үчүн адаптивдүүлүк */
+    @media (max-width: 900px) {
+      .characters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        padding: 34px 16px 42px;
+      }
+      .hero-title {
+        font-size: 40px;
+      }
+      .about-section,
+      .summary-section,
+      .characters-section,
+      .quiz-section {
+        padding: 36px 16px 42px;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .characters-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .option-item {
+        padding: 10px 11px;
+        font-size: 13px;
+      }
+      .check-btn,
+      .reset-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Башкы бөлүм -->
+  <header class="hero-section">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">КЫРГЫЗ АДАБИЯТЫ · КАСЫМАЛЫ БАЯЛИНОВ</p>
+      <h1 class="hero-title">АЖАР</h1>
+      <p class="hero-desc">
+        1916-жылдагы Үркүн окуяларынын жана оор заман сыноолорунун фонунда жаш кыргыз кызы Ажардын тагдырын, үмүтүн жана жан дүйнө тазалыгын чагылдырган классикалык повесть.
+      </p>
+      <a href="#quiz-section" class="hero-btn">Квизге өтүү ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Китеп жөнүндө -->
+    <section class="about-section" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <h2 id="about-heading" class="about-heading">Китеп жөнүндө</h2>
+        <p class="about-text">
+          «Ажар» — кыргыз реалисттик прозасынын өнүгүшүндө зор мааниге ээ болгон чыгарма. Автор 1916-жылдагы көтөрүлүш жана качкынчылык учурунда карапайым элдин жана өзгөчө аялзатынын башына түшкөн оор күндөрдү ишенимдүү жана терең ачып берет.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <p class="metric-value">1927</p>
+            <p class="metric-label">Жарык көргөн жылы</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-value">1916</p>
+            <p class="metric-label">Тарыхый окуя</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-value">Повесть</p>
+            <p class="metric-label">Жанры</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Кыскача мазмуну -->
+    <section class="summary-section" aria-labelledby="summary-heading">
+      <div class="section-inner">
+        <h2 id="summary-heading" class="section-title-white">Кыскача мазмуну</h2>
+
+        <div class="summary-list">
+          <article class="summary-card">
+            <h3 class="summary-stage">1. Балалык чак</h3>
+            <p class="summary-desc">Ажардын айылдагы бейкапар күндөрү жана үй-бүлөсүнүн турмушу.</p>
+          </article>
+
+          <article class="summary-card">
+            <h3 class="summary-stage">2. 1916-жылдагы Үркүн</h3>
+            <p class="summary-desc">Көтөрүлүш басыла баштаганда элдин оор абалда туулган жерден сүрүлүшү.</p>
+          </article>
+
+          <article class="summary-card">
+            <h3 class="summary-stage">3. Жолуккан кыйынчылыктар</h3>
+            <p class="summary-desc">Ачкачылык, суук, азап жана үй-бүлө мүчөлөрүнөн айрылуу.</p>
+          </article>
+
+          <article class="summary-card">
+            <h3 class="summary-stage">4. Кулдук жана кордук</h3>
+            <p class="summary-desc">Байлардын колундагы оор эмгек, басмырлоо жана эркиндиктин жоктугу.</p>
+          </article>
+
+          <article class="summary-card">
+            <h3 class="summary-stage">5. Трагедиялык тагдыр</h3>
+            <p class="summary-desc">Үмүттүн үзүлүшү жана эркиндикке жетпеген өмүрдүн үзүлүшү.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Башкы каармандар -->
+    <section class="characters-section" aria-labelledby="characters-heading">
+      <div class="section-inner">
+        <h2 id="characters-heading" class="section-title-white">Башкы каармандар</h2>
+
+        <div class="characters-grid">
+          <article class="character-card">
+            <div class="character-top-bar-red"></div>
+            <div class="character-body">
+              <h3 class="character-name">Ажар</h3>
+              <p class="character-desc">Повесттин башкы каарманы; оор турмуштун жана Үркүндүн азабын тарткан назик кыз.</p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-top-bar-orange"></div>
+            <div class="character-body">
+              <h3 class="character-name">Чолпон</h3>
+              <p class="character-desc">Ажардын жакын санаалашы, оор күндөрдө бирге болгон каарман.</p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-top-bar-red"></div>
+            <div class="character-body">
+              <h3 class="character-name">Бекболот</h3>
+              <p class="character-desc">Ажарга жөлөк болууга умтулган, тагдырдын сыноосуна кабылган каарман.</p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-top-bar-orange"></div>
+            <div class="character-body">
+              <h3 class="character-name">Ажардын атасы</h3>
+              <p class="character-desc">Үй-бүлөнү сактап калууга аракеттенген, замандын каарына кабылган ата.</p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-top-bar-red"></div>
+            <div class="character-body">
+              <h3 class="character-name">Байлар / Кожоюндар</h3>
+              <p class="character-desc">Кыйын кырдаалда элдин эмгегин жана абалын пайдаланган үстөмдүк.</p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-top-bar-orange"></div>
+            <div class="character-body">
+              <h3 class="character-name">Калк / Качкындар</h3>
+              <p class="character-desc">1916-жылдагы Үркүндө жол азабын тарткан карапайым эл.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Квиз: 10 суроо -->
+    <section id="quiz-section" class="quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-inner">
+        <h2 id="quiz-heading" class="section-title-white">Квиз: 10 суроо</h2>
+        <p class="quiz-subtitle">
+          Жоопту тандаңыз — ар бир суроонун туура жообу дароо көрсөтүлөт, же бардык жоопторду «Жоопту текшерүү» баскычы менен текшериңиз.
+        </p>
+
+        <div id="quiz-grid" class="quiz-grid"></div>
+
+        <div class="quiz-actions">
+          <button type="button" id="check-quiz-btn" class="check-btn">Жоопту текшерүү</button>
+          <button type="button" id="reset-quiz-btn" class="reset-btn">Кайра баштоо</button>
+        </div>
+
+        <div id="quiz-result" class="result-banner" aria-live="polite">
+          <p id="result-score" class="result-score">0 / 10</p>
+          <p id="result-text" class="result-text">Жоопторду тандап, «Жоопту текшерүү» баскычын басыңыз.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Төмөнкү колонтитул -->
+  <footer class="site-footer">
+    <p class="footer-brand">Ажар · Кыргыз адабияты</p>
+    <p class="footer-sub">Касымалы Баялиновдун чыгармасы боюнча окуу баракчасы</p>
+  </footer>
+
+  <script>
+    /**
+     * «Ажар» повести жана анын каармандары боюнча 10 суроо.
+     * Ар бир вариант А., Б., В. тамгалары менен берилет.
+     */
+    const quizQuestions = [
+      {
+        number: '01',
+        question: '«Ажар» повестинин автору ким?',
+        options: ['Аалы Токомбаев', 'Касымалы Баялинов', 'Түгөлбай Сыдыкбеков'],
+        correctIndex: 1,
+      },
+      {
+        number: '02',
+        question: 'Повестте сүрөттөлгөн негизги тарыхый окуя кайсы жылга туура келет?',
+        options: ['1916-жыл', '1924-жыл', '1941-жыл'],
+        correctIndex: 0,
+      },
+      {
+        number: '03',
+        question: '«Ажар» повести биринчи жолу кайсы жылы жарык көргөн?',
+        options: ['1916-жыл', '1927-жыл', '1935-жыл'],
+        correctIndex: 1,
+      },
+      {
+        number: '04',
+        question: 'Чыгарманын башкы каарманы ким?',
+        options: ['Чолпон', 'Ажар', 'Зейнеп'],
+        correctIndex: 1,
+      },
+      {
+        number: '05',
+        question: 'Оор күндөрдө Ажардын жанында болгон жакын каарман ким?',
+        options: ['Чолпон', 'Бекболот', 'Сапар'],
+        correctIndex: 0,
+      },
+      {
+        number: '06',
+        question: 'Ажарга жөлөк болууга умтулган каарман ким?',
+        options: ['Бекболот', 'Атасы', 'Кожоюн'],
+        correctIndex: 0,
+      },
+      {
+        number: '07',
+        question: '1916-жылдагы көтөрүлүш басыла баштаганда эл эмнеге дуушар болот?',
+        options: ['Тынч көчүүгө', 'Үркүнгө жана оор көчкө', 'Шаарга жайгашууга'],
+        correctIndex: 1,
+      },
+      {
+        number: '08',
+        question: 'Качкынчылык жана кыйын кырдаал учурунда каармандар эмнелерге кабылышат?',
+        options: ['Ачкачылык жана суукка', 'Байлык жана молчулукка', 'Бейпил турмушка'],
+        correctIndex: 0,
+      },
+      {
+        number: '09',
+        question: 'Байлардын колунда калган жакыр каармандар кандай абалда болушат?',
+        options: ['Эркин жана укуктуу', 'Оор эмгек жана кордукта', 'Кызматта'],
+        correctIndex: 1,
+      },
+      {
+        number: '10',
+        question: 'Повесттин негизги идеясы эмнени ачып берет?',
+        options: [
+          'Аял тагдыры жана эркиндикке умтулуу',
+          'Деңиз саякатынын баяны',
+          'Жаңы шаар куруу тарыхы',
+        ],
+        correctIndex: 0,
+      },
+    ];
+
+    const letters = ['А', 'Б', 'В'];
+    const selectedAnswers = new Array(quizQuestions.length).fill(null);
+    let showAllAnswers = false;
+
+    /**
+     * Суроонун карточкасын түзүү же абалын жаңыртуу.
+     */
+    function renderQuiz() {
+      const gridEl = document.getElementById('quiz-grid');
+      if (!gridEl) return;
+
+      gridEl.innerHTML = '';
+
+      quizQuestions.forEach((q, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const topPart = document.createElement('div');
+
+        const labelEl = document.createElement('p');
+        labelEl.className = 'question-label';
+        labelEl.textContent = `СУРОО ${q.number}`;
+
+        const questionEl = document.createElement('h3');
+        questionEl.className = 'question-text';
+        questionEl.textContent = q.question;
+
+        const optionsList = document.createElement('div');
+        optionsList.className = 'options-list';
+
+        const userChoice = selectedAnswers[qIndex];
+        const shouldReveal = showAllAnswers || userChoice !== null;
+
+        q.options.forEach((optText, oIndex) => {
+          const optionLabel = document.createElement('label');
+          optionLabel.className = 'option-item';
+
+          const isCorrectOption = oIndex === q.correctIndex;
+          const isUserChoice = oIndex === userChoice;
+
+          if (shouldReveal) {
+            if (isCorrectOption) {
+              optionLabel.classList.add('is-correct');
+            } else if (isUserChoice && !isCorrectOption) {
+              optionLabel.classList.add('is-wrong');
+            }
+          }
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `question-${qIndex}`;
+          radio.value = String(oIndex);
+          radio.checked = isUserChoice;
+
+          radio.addEventListener('change', () => {
+            selectedAnswers[qIndex] = oIndex;
+            renderQuiz();
+            updateScoreSummary(false);
+          });
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = `${letters[oIndex]}.`;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          optionLabel.appendChild(radio);
+          optionLabel.appendChild(letterSpan);
+          optionLabel.appendChild(textSpan);
+
+          if (shouldReveal && isCorrectOption) {
+            const badge = document.createElement('span');
+            badge.className = 'option-status-badge badge-correct';
+            badge.textContent = 'Туура жооп';
+            optionLabel.appendChild(badge);
+          } else if (shouldReveal && isUserChoice && !isCorrectOption) {
+            const badge = document.createElement('span');
+            badge.className = 'option-status-badge badge-wrong';
+            badge.textContent = 'Ката';
+            optionLabel.appendChild(badge);
+          }
+
+          optionsList.appendChild(optionLabel);
+        });
+
+        topPart.appendChild(labelEl);
+        topPart.appendChild(questionEl);
+        topPart.appendChild(optionsList);
+
+        // Тандалганда же текшерилгенде ар бир суроо боюнча туура жоопту так жазуу
+        if (shouldReveal) {
+          const noteEl = document.createElement('div');
+          const isUserCorrect = userChoice === q.correctIndex;
+          noteEl.className = isUserCorrect ? 'question-answer-note' : 'question-answer-note was-wrong';
+
+          const correctLetter = letters[q.correctIndex];
+          const correctText = q.options[q.correctIndex];
+
+          if (userChoice === null) {
+            noteEl.innerHTML = `<strong>Туура жооп:</strong> ${correctLetter}. ${correctText}`;
+          } else if (isUserCorrect) {
+            noteEl.innerHTML = `<strong>Туура!</strong> Туура жооп: ${correctLetter}. ${correctText}`;
+          } else {
+            noteEl.innerHTML = `<strong>Туура жооп:</strong> ${correctLetter}. ${correctText}`;
+          }
+
+          topPart.appendChild(noteEl);
+        }
+
+        card.appendChild(topPart);
+        gridEl.appendChild(card);
+      });
+    }
+
+    /**
+     * Жалпы упайды жана статус текстин эсептөө.
+     */
+    function updateScoreSummary(isFullCheck) {
+      let score = 0;
+      let answeredCount = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        if (selectedAnswers[idx] !== null) {
+          answeredCount += 1;
+          if (selectedAnswers[idx] === q.correctIndex) {
+            score += 1;
+          }
+        }
+      });
+
+      const scoreEl = document.getElementById('result-score');
+      const textEl = document.getElementById('result-text');
+      if (!scoreEl || !textEl) return;
+
+      scoreEl.textContent = `${score} / ${quizQuestions.length}`;
+
+      if (!isFullCheck && answeredCount === 0) {
+        textEl.textContent = 'Жоопторду тандап, «Жоопту текшерүү» баскычын басыңыз.';
+        return;
+      }
+
+      if (score >= 9) {
+        textEl.textContent = 'Эң мыкты жыйынтык! Сиз «Ажар» повестин жана каармандарды өтө жакшы билесиз.';
+      } else if (score >= 6) {
+        textEl.textContent = 'Жакшы жыйынтык! Сиз чыгарманы жакшы билесиз.';
+      } else if (score >= 3) {
+        textEl.textContent = 'Орточо жыйынтык. Кыскача мазмунду жана каармандарды кайра карап көрүңүз.';
+      } else {
+        textEl.textContent = 'Туура жооптор белгиленди. Жогорудагы бөлүмдөрдү окуп, кайра сынап көрүңүз.';
+      }
+    }
+
+    // «Жоопту текшерүү» баскычы
+    document.getElementById('check-quiz-btn')?.addEventListener('click', () => {
+      showAllAnswers = true;
+      renderQuiz();
+      updateScoreSummary(true);
+      document.getElementById('quiz-result')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // «Кайра баштоо» баскычы
+    document.getElementById('reset-quiz-btn')?.addEventListener('click', () => {
+      for (let i = 0; i < selectedAnswers.length; i += 1) {
+        selectedAnswers[i] = null;
+      }
+      showAllAnswers = false;
+      renderQuiz();
+      updateScoreSummary(false);
+    });
+
+    // Баштапкы жүктөө
+    renderQuiz();
+    updateScoreSummary(false);
+  </script>
+</body>
+</html>
